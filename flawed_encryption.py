@@ -35,3 +35,6 @@ ciphertext2 = aesgcm.encrypt(nonce, message2, associated_data)
 print("Nonce:", nonce.hex())
 print("First encrypted reading:", ciphertext1.hex())
 print("Second encrypted reading:", ciphertext2.hex())
+with open("captured_ciphertexts.txt", "w") as file:
+    file.write(ciphertext1.hex() + "\n")
+    file.write(ciphertext2.hex() + "\n")
