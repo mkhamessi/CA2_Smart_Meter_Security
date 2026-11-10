@@ -32,4 +32,4 @@ python nonce_reuse_attack.py
 
 Recovered reading: b'METER=1234;KWH=0099'
 
-**Note:** The attack script uses ciphertexts saved from an earlier run of the flawed implementation. Running the flawed script again produces different ciphertexts.
+**Note:** Run flawed_encryption.py before nonce_reuse_attack.py. The flawed implementation saves fresh ciphertexts to captured_ciphertexts.txt, and the attack script reads them to recover the second reading.
