@@ -1,13 +1,12 @@
 # First smart meter reading known to the attacker
 known_plaintext = b"METER=1234;KWH=0042"
-# First encrypted reading intercepted by the attacker
-captured_ciphertext1 = bytes.fromhex(
-    "fdd9feef32b82ee927d7eb3f000753d29014c2b574b9a0d716dc050104ec334cfcef5c"
-)
-# Second encrypted reading intercepted by the attacker
-captured_ciphertext2 = bytes.fromhex(
-    "fdd9feef32b82ee927d7eb3f000753d29019c977486cee9818e85b9d1df74559b882a1"
-)
+# Read ciphertexts saved by flawed_encryption.py
+with open("captured_ciphertexts.txt", "r") as file:
+    lines = file.read().splitlines()
+
+captured_ciphertext1 = bytes.fromhex(lines[0])
+captured_ciphertext2 = bytes.fromhex(lines[1])
+
 # Remove the 16-byte authentication tags
 encrypted_data1 = captured_ciphertext1[:-16]
 encrypted_data2 = captured_ciphertext2[:-16]
